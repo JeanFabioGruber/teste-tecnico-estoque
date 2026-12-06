@@ -3,6 +3,10 @@ WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
+FROM deps AS test
+COPY . .
+CMD ["npm", "test"]
+
 FROM deps AS build
 COPY . .
 RUN npm run build && npm prune --omit=dev
