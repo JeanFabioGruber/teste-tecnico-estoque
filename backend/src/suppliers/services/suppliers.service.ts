@@ -1,9 +1,14 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PAGE_SIZE_DEFAULT } from '../../common/constants/page.constant';
 import { PageQueryDto } from '../../common/dtos/page-query.dto';
-import { isDuplicateEntry } from '../../common/helpers/database-error.helper';
+import { isDuplicateEntry, isReferencedRow } from '../../common/helpers/database-error.helper';
 import { Page } from '../../common/interfaces/page.interface';
 import { SaveSupplierDto } from '../dtos/suppliers.dto';
 import { SupplierEntity } from '../entities/supplier.entity';
@@ -60,9 +65,15 @@ export class SuppliersService {
   }
 
   async remove(id: string): Promise<void> {
-    const result = await this.suppliersRepository.delete({ id });
-    if (!result.affected) {
-      throw new NotFoundException(`Supplier ${id} not found`);
+    try {
+      const result = await this.suppliersRepository.delete({ id });
+      if (!result.affected) {
+        throw new NotFoundException(`Supplier ${id} not found`);
+      }
+    } catch (error) {
+      throw isReferencedRow(error)
+        ? new UnprocessableEntityException(`Supplier ${id} has stock movements`)
+        : error;
     }
   }
 

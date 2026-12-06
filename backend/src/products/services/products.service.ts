@@ -1,10 +1,20 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PAGE_SIZE_DEFAULT } from '../../common/constants/page.constant';
 import { PageQueryDto } from '../../common/dtos/page-query.dto';
-import { isDuplicateEntry, isMissingReference } from '../../common/helpers/database-error.helper';
+import {
+  isDuplicateEntry,
+  isMissingReference,
+  isReferencedRow,
+} from '../../common/helpers/database-error.helper';
 import { Page } from '../../common/interfaces/page.interface';
+import { StockBalancesRepository } from '../../stock-movements/repositories/stock-balances.repository';
 import { CreateProductDto, UpdateProductDto } from '../dtos/products.dto';
 import { ProductEntity } from '../entities/product.entity';
 import { ProductResponse } from '../interfaces/products.interface';
@@ -15,6 +25,7 @@ export class ProductsService {
   constructor(
     @InjectRepository(ProductEntity)
     private readonly productsRepository: Repository<ProductEntity>,
+    private readonly balancesRepository: StockBalancesRepository,
   ) {}
 
   async create(dto: CreateProductDto): Promise<ProductResponse> {
@@ -42,7 +53,10 @@ export class ProductsService {
       take: query.limit ?? PAGE_SIZE_DEFAULT,
       skip: query.offset ?? 0,
     });
-    return { items: ProductsMapper.mapMany(products), total };
+    const balances = await this.balancesRepository.findByProductIds(
+      products.map((product) => product.id),
+    );
+    return { items: ProductsMapper.mapMany(products, balances), total };
   }
 
   async findOne(id: string): Promise<ProductResponse> {
@@ -53,7 +67,7 @@ export class ProductsService {
     if (!product) {
       throw new NotFoundException(`Product ${id} not found`);
     }
-    return ProductsMapper.mapOne(product);
+    return ProductsMapper.mapOne(product, await this.balancesRepository.findByProductId(id));
   }
 
   async update(id: string, dto: UpdateProductDto): Promise<ProductResponse> {
@@ -80,9 +94,17 @@ export class ProductsService {
   }
 
   async remove(id: string): Promise<void> {
-    const result = await this.productsRepository.delete({ id });
-    if (!result.affected) {
-      throw new NotFoundException(`Product ${id} not found`);
+    try {
+      const result = await this.productsRepository.delete({ id });
+      if (!result.affected) {
+        throw new NotFoundException(`Product ${id} not found`);
+      }
+    } catch (error) {
+      throw isReferencedRow(error)
+        ? new UnprocessableEntityException(
+            `Product ${id} has stock movements; deactivate it instead`,
+          )
+        : error;
     }
   }
 

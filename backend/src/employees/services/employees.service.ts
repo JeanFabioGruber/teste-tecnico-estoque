@@ -1,9 +1,14 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PAGE_SIZE_DEFAULT } from '../../common/constants/page.constant';
 import { PageQueryDto } from '../../common/dtos/page-query.dto';
-import { isDuplicateEntry } from '../../common/helpers/database-error.helper';
+import { isDuplicateEntry, isReferencedRow } from '../../common/helpers/database-error.helper';
 import { Page } from '../../common/interfaces/page.interface';
 import { SaveEmployeeDto } from '../dtos/employees.dto';
 import { EmployeeEntity } from '../entities/employee.entity';
@@ -56,9 +61,15 @@ export class EmployeesService {
   }
 
   async remove(id: string): Promise<void> {
-    const result = await this.employeesRepository.delete({ id });
-    if (!result.affected) {
-      throw new NotFoundException(`Employee ${id} not found`);
+    try {
+      const result = await this.employeesRepository.delete({ id });
+      if (!result.affected) {
+        throw new NotFoundException(`Employee ${id} not found`);
+      }
+    } catch (error) {
+      throw isReferencedRow(error)
+        ? new UnprocessableEntityException(`Employee ${id} is responsible for stock movements`)
+        : error;
     }
   }
 

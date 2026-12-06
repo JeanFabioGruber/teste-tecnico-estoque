@@ -5,6 +5,7 @@ import { CategoriesModule } from './categories/categories.module';
 import { buildDatabaseOptions } from './database/database.options';
 import { EmployeesModule } from './employees/employees.module';
 import { ProductsModule } from './products/products.module';
+import { StockMovementsModule } from './stock-movements/stock-movements.module';
 import { SuppliersModule } from './suppliers/suppliers.module';
 
 @Module({
@@ -18,6 +19,7 @@ import { SuppliersModule } from './suppliers/suppliers.module';
     SuppliersModule,
     EmployeesModule,
     ProductsModule,
+    StockMovementsModule,
   ],
 })
 export class AppModule {}

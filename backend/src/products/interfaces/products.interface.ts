@@ -12,4 +12,6 @@ export interface ProductResponse {
   salePriceCents: number;
   minStock: number;
   active: boolean;
+  balance: number;
+  belowMinimum: boolean;
 }
