@@ -4,3 +4,5 @@ process.env.DB_PORT ??= '3308';
 process.env.DB_USER ??= 'root';
 process.env.DB_PASSWORD ??= 'test';
 process.env.DB_NAME ??= 'inventory_test';
+// Brazilian time zone, so a date that shifts by a day fails here and not only for the user.
+process.env.TZ = 'America/Sao_Paulo';

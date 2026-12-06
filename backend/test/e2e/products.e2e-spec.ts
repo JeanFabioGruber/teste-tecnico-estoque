@@ -49,6 +49,8 @@ describe('products (e2e)', () => {
       salePriceCents: 11990,
       minStock: 10,
       active: true,
+      balance: 0,
+      belowMinimum: true,
     });
     const id: string = created.body.id;
 

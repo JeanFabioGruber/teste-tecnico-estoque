@@ -16,7 +16,7 @@ export async function startTestApp(): Promise<INestApplication> {
 }
 
 // Child tables first, so no foreign key blocks the delete.
-const TABLES = ['products', 'employees', 'suppliers', 'categories'];
+const TABLES = ['stock_movements', 'products', 'employees', 'suppliers', 'categories'];
 
 export async function clearDatabase(app: INestApplication): Promise<void> {
   const dataSource = app.get(DataSource);
