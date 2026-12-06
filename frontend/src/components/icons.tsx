@@ -29,6 +29,26 @@ export function BoxIcon() {
   );
 }
 
+export function TagIcon() {
+  return (
+    <Svg>
+      <path d="M3 12.6V4a1 1 0 0 1 1-1h8.6L21 11.4 12.4 20 3 12.6Z" />
+      <circle cx="8" cy="8" r="1.4" />
+    </Svg>
+  );
+}
+
+export function TruckIcon() {
+  return (
+    <Svg>
+      <path d="M2.5 6h11v10h-11z" />
+      <path d="M13.5 9.5h4l3 3.5V16h-7" />
+      <circle cx="7" cy="17.5" r="1.8" />
+      <circle cx="17" cy="17.5" r="1.8" />
+    </Svg>
+  );
+}
+
 export function PlusIcon() {
   return (
     <Svg>
@@ -50,6 +70,15 @@ export function PowerIcon() {
     <Svg>
       <path d="M12 3v9" />
       <path d="M18.4 6.6a9 9 0 1 1-12.8 0" />
+    </Svg>
+  );
+}
+
+export function UserIcon() {
+  return (
+    <Svg>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
     </Svg>
   );
 }
