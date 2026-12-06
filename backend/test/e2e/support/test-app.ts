@@ -15,7 +15,7 @@ export async function startTestApp(): Promise<INestApplication> {
   return app;
 }
 
-const TABLES = ['suppliers', 'categories'];
+const TABLES = ['employees', 'suppliers', 'categories'];
 
 export async function clearDatabase(app: INestApplication): Promise<void> {
   const dataSource = app.get(DataSource);
