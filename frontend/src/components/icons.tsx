@@ -37,6 +37,39 @@ export function PlusIcon() {
   );
 }
 
+export function PencilIcon() {
+  return (
+    <Svg>
+      <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+    </Svg>
+  );
+}
+
+export function PowerIcon() {
+  return (
+    <Svg>
+      <path d="M12 3v9" />
+      <path d="M18.4 6.6a9 9 0 1 1-12.8 0" />
+    </Svg>
+  );
+}
+
+export function TrashIcon() {
+  return (
+    <Svg>
+      <path d="M4 7h16M10 11v6M14 11v6M9 7V4h6v3M6 7l1 13h10l1-13" />
+    </Svg>
+  );
+}
+
+export function ChevronLeftIcon() {
+  return (
+    <Svg>
+      <path d="m15 6-6 6 6 6" />
+    </Svg>
+  );
+}
+
 export function CloseIcon() {
   return (
     <Svg>

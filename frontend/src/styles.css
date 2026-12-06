@@ -192,6 +192,20 @@ a {
   gap: 8px;
 }
 
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
 /* ---------- buttons ---------- */
 
 .btn {
@@ -237,6 +251,10 @@ a {
   border-color: var(--danger-border);
 }
 
+.btn.full {
+  width: 100%;
+}
+
 .btn:disabled {
   opacity: 0.55;
   cursor: default;
@@ -264,6 +282,30 @@ a {
 .icon-btn.danger:hover {
   background: var(--danger-soft);
   color: var(--danger);
+}
+
+.icon-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button-group {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.button-group .icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+}
+
+.button-group .icon-btn + .icon-btn {
+  border-left: 1px solid var(--border);
 }
 
 /* ---------- cards and tables ---------- */
@@ -387,6 +429,12 @@ a {
   animation: skeleton 1.2s linear infinite;
 }
 
+.skeleton.heading {
+  width: 280px;
+  max-width: 60%;
+  height: 24px;
+}
+
 @keyframes skeleton {
   from {
     background-position: 200% 0;
@@ -414,6 +462,96 @@ a {
 .badge.danger {
   background: var(--danger-soft);
   color: var(--danger);
+}
+
+.badge.success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+/* ---------- product page ---------- */
+
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 24px;
+}
+
+.product-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.panel-section + .panel-section {
+  border-top: 1px solid var(--border);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.details div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.details dt {
+  color: var(--text-muted);
+}
+
+.details dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.details .balance {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-bottom: 4px;
+}
+
+.details .balance dd {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.details .danger {
+  color: var(--danger);
+}
+
+.period {
+  display: flex;
+  gap: 8px;
+}
+
+.period .field {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.period input {
+  height: 34px;
 }
 
 /* ---------- forms ---------- */
@@ -494,6 +632,49 @@ a {
   padding: 0 12px 0 6px;
   background: transparent;
   box-shadow: none;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--hover);
+}
+
+.segment {
+  position: relative;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment span {
+  display: block;
+  height: 30px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-weight: 500;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.segment input:checked + span {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.segment input:focus-visible + span {
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .form-error {
@@ -598,6 +779,15 @@ a {
   .page {
     padding: 24px 16px 48px;
   }
+
+  .product-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-panel {
+    grid-column: auto;
+    grid-row: auto;
+  }
 }
 
 @media (max-width: 640px) {
@@ -631,6 +821,18 @@ a {
 
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .period {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .period .field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
   }
 }
 
