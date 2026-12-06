@@ -1,4 +1,6 @@
 import { DataSourceOptions } from 'typeorm';
+import { CategoryEntity } from '../categories/entities/category.entity';
+import { MIGRATIONS } from './migrations';
 
 export function buildDatabaseOptions(read: (key: string) => string | undefined): DataSourceOptions {
   return {
@@ -12,8 +14,8 @@ export function buildDatabaseOptions(read: (key: string) => string | undefined):
     // MySQL 9 signs in with caching_sha2_password, which needs the server key without TLS; the
     // database is reached only inside the compose network.
     extra: { allowPublicKeyRetrieval: true },
-    entities: [],
-    migrations: [],
+    entities: [CategoryEntity],
+    migrations: MIGRATIONS,
     synchronize: false,
   };
 }
