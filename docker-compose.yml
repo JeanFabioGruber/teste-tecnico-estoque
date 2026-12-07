@@ -1,0 +1,79 @@
+x-mysql-healthcheck: &mysql-healthcheck
+  test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '--silent']
+  interval: 5s
+  timeout: 5s
+  retries: 30
+  start_period: 30s
+
+services:
+  db:
+    image: mysql:9.7.4.1
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-inventory}
+      MYSQL_USER: ${DB_USER:-inventory}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-inventory}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck: *mysql-healthcheck
+
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    environment:
+      PORT: 8080
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-inventory}
+      DB_USER: ${DB_USER:-inventory}
+      DB_PASSWORD: ${DB_PASSWORD:-inventory}
+    ports:
+      - '${API_PORT:-8080}:8080'
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/categories?limit=1']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '${FRONTEND_PORT:-3000}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  db-test:
+    profiles: ['test']
+    image: mysql:9.7.4.1
+    environment:
+      MYSQL_DATABASE: inventory_test
+      MYSQL_ROOT_PASSWORD: test
+    tmpfs:
+      - /var/lib/mysql
+    ports:
+      - '127.0.0.1:3308:3306'
+    healthcheck: *mysql-healthcheck
+
+  tests:
+    profiles: ['test']
+    build:
+      context: ./backend
+      target: test
+    environment:
+      DB_HOST: db-test
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: test
+      DB_NAME: inventory_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+
+volumes:
+  db-data:

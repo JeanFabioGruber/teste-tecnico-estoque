@@ -1,0 +1,83 @@
+{
+  "name": "inventory-api",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "start:dev": "nest start --watch",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "NODE_OPTIONS='--experimental-vm-modules --disable-warning=ExperimentalWarning' jest --runInBand",
+    "test:cov": "NODE_OPTIONS='--experimental-vm-modules --disable-warning=ExperimentalWarning' jest --runInBand --coverage"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "<rootDir>/src/**/*.ts",
+      "!<rootDir>/src/main.ts"
+    ],
+    "projects": [
+      {
+        "displayName": "unit",
+        "testEnvironment": "node",
+        "moduleFileExtensions": [
+          "ts",
+          "js",
+          "json"
+        ],
+        "testRegex": "test/unit/.*\\.spec\\.ts$",
+        "transform": {
+          "^.+\\.ts$": "ts-jest"
+        }
+      },
+      {
+        "displayName": "e2e",
+        "testEnvironment": "node",
+        "moduleFileExtensions": [
+          "ts",
+          "js",
+          "json"
+        ],
+        "testRegex": "test/e2e/.*\\.e2e-spec\\.ts$",
+        "setupFiles": [
+          "<rootDir>/test/e2e/setup-env.ts"
+        ],
+        "transform": {
+          "^.+\\.ts$": "ts-jest"
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "@nestjs/common": "12.6.3",
+    "@nestjs/config": "12.1.1",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "@nestjs/typeorm": "12.0.3",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "mysql2": "3.26.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "typeorm": "1.1.4"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "12.0.15",
+    "@nestjs/testing": "12.6.3",
+    "@types/express": "5.0.6",
+    "@types/jest": "30.0.0",
+    "@types/node": "26.6.11",
+    "@types/supertest": "7.2.1",
+    "eslint": "10.16.0",
+    "jest": "30.5.2",
+    "prettier": "3.10.2",
+    "supertest": "7.3.2",
+    "ts-jest": "29.4.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
