@@ -169,4 +169,14 @@ describe('ProductsPage', () => {
     expect(await screen.findByText('6 a 10 de 120')).toBeTruthy();
     expect(listProducts).toHaveBeenLastCalledWith(5);
   });
+
+  it('offers the products as a CSV file', async () => {
+    vi.mocked(listProducts).mockResolvedValue({ items: [buildProduct()], total: 1 });
+
+    renderPage();
+
+    const link = await screen.findByRole('link', { name: 'Exportar CSV' });
+    expect(link.getAttribute('href')).toBe('/api/exports/products.csv');
+    expect(link.hasAttribute('download')).toBe(true);
+  });
 });
