@@ -4,11 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Product } from '../../api/api.types';
 import { listCategories } from '../../api/categories.api';
 import { ApiError } from '../../api/http';
-import { createProduct, listProducts } from '../../api/products.api';
+import { createProduct, getStockValue, listProducts } from '../../api/products.api';
 import { ProductsPage } from './products-page';
 
 vi.mock('../../api/products.api', () => ({
   listProducts: vi.fn(),
+  getStockValue: vi.fn(),
   createProduct: vi.fn(),
 }));
 
@@ -71,6 +72,26 @@ describe('ProductsPage', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     vi.mocked(listCategories).mockResolvedValue({ items: [BRAKES], total: 1 });
+    vi.mocked(getStockValue).mockResolvedValue({ totalCostCents: 0 });
+  });
+
+  it('shows the value of the stock at cost price', async () => {
+    vi.mocked(listProducts).mockResolvedValue({ items: [buildProduct()], total: 1 });
+    vi.mocked(getStockValue).mockResolvedValue({ totalCostCents: 1378050 });
+
+    renderPage();
+
+    expect(await screen.findByText('R$ 13.780,50')).toBeTruthy();
+  });
+
+  it('lists the products even when the value of the stock does not load', async () => {
+    vi.mocked(listProducts).mockResolvedValue({ items: [buildProduct()], total: 1 });
+    vi.mocked(getStockValue).mockRejectedValue(new TypeError('Failed to fetch'));
+
+    renderPage();
+
+    expect(await screen.findByRole('link', { name: 'Pastilha de freio dianteira' })).toBeTruthy();
+    expect(screen.queryByText(/Valor em estoque/)).toBeNull();
   });
 
   it('lists the products with their stock and the situation of each one', async () => {
