@@ -11,6 +11,9 @@ Grupo **estoque**, proposta escolhida: **2, Controle de estoque**.
 | --- | --- | --- |
 | Jean Fabio Gruber | [JeanFabioGruber](https://github.com/JeanFabioGruber) | API, banco de dados e modelagem, web, Docker e a maior parte dos testes |
 | Lucas Eduardo | [lul-cas](https://github.com/lul-cas) | Diferenciais (valor do estoque, gráfico mensal e CSV), CI e documentação do grupo |
+| Lucas Fagundes | [LucasFagundesWielewski](https://github.com/LucasFagundesWielewski) | Conferência do README contra o histórico do Git e merge da documentação do grupo |
+| Douglas Liebl | [DouglasLiebl](https://github.com/DouglasLiebl) | Revisão e merge dos Pull Requests dos diferenciais |
+| Bruno Polaski | [BrunoPolaski](https://github.com/BrunoPolaski) | |
 
 O problema: uma loja de peças perde vendas porque não sabe quanto tem de cada produto. Aqui o
 saldo nunca é digitado: ele sai da soma das movimentações, e a API recusa a saída que deixaria o
@@ -194,22 +197,26 @@ erDiagram
 | Telas da web | Jean | `feature/frontend` |
 | Dados de exemplo (seed) e teste de reverter as migrations | Jean | `feature/sample-data` |
 | README inicial e notas de execução | Jean | `feature/docs` |
-| Valor total do estoque | Lucas | `feature/stock-value` |
-| Gráfico de entradas e saídas por mês | Lucas | `feature/monthly-chart` |
-| Exportação dos produtos em CSV | Lucas | `feature/csv-export` |
-| Testes da API e da web no GitHub Actions | Lucas | direto na `main` |
-| Grupo, divisão de tarefas e fluxo de trabalho no README | Lucas | `docs/team-readme` |
+| Valor total do estoque | Lucas Eduardo | `feature/stock-value` |
+| Gráfico de entradas e saídas por mês | Lucas Eduardo | `feature/monthly-chart` |
+| Exportação dos produtos em CSV | Lucas Eduardo | `feature/csv-export` |
+| Testes da API e da web no GitHub Actions | Lucas Eduardo | direto na `main` |
+| Grupo, divisão de tarefas e fluxo de trabalho no README | Lucas Eduardo | `docs/team-readme` |
+| Ajuste da divisão de tarefas e do fluxo de trabalho ao histórico do Git | Lucas Fagundes | `docs/team-readme` |
+| Revisão e merge dos Pull Requests #2, #3 e #4 | Douglas | `main` |
+| Inclusão dos demais integrantes no README | Lucas Eduardo | direto na `main` |
 
 ## Fluxo de trabalho
 
 Cada tarefa vira uma branch `feature/...` ou `docs/...`, que chega à `main` por Pull Request,
-revisado antes do merge. A exceção foi o workflow do CI, commitado direto na `main`.
+revisado antes do merge. As exceções foram o workflow do CI e a inclusão dos demais integrantes
+no README, commitados direto na `main`.
 
 | Branch | Para que serve |
 | --- | --- |
 | `main` | o que está entregue; recebe as tarefas por Pull Request |
 | `release` | juntou as features da primeira entrega e entrou na `main` pelo Pull Request #1 |
-| `staging` | fica no fork do Lucas; junta as branches abertas para subir tudo com `docker compose up --build` e testar o conjunto antes do merge |
+| `staging` | fica no fork do Lucas Eduardo; junta as branches abertas para subir tudo com `docker compose up --build` e testar o conjunto antes do merge |
 | `feature/...`, `docs/...` | uma tarefa cada |
 
 Os commits seguem `feat:`, `fix:`, `test:`, `docs:` e `chore:`. Nas features, o teste entra em um
