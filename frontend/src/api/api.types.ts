@@ -90,6 +90,12 @@ export interface StockMovementInput {
   supplierId?: string;
 }
 
+export interface MonthlyTotals {
+  month: string;
+  entries: number;
+  exits: number;
+}
+
 export interface Period {
   from?: string;
   to?: string;

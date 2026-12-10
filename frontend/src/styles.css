@@ -337,6 +337,64 @@ a {
   padding: 20px;
 }
 
+.chart {
+  margin: 0;
+  --series-entries: #257de0;
+  --series-exits: #f47230;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.chart-swatch.entries,
+.chart-bar.entries {
+  background: var(--series-entries);
+  fill: var(--series-entries);
+}
+
+.chart-swatch.exits,
+.chart-bar.exits {
+  background: var(--series-exits);
+  fill: var(--series-exits);
+}
+
+.chart-bar:hover {
+  opacity: 0.8;
+}
+
+.chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-tick {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
 .table-wrap {
   overflow-x: auto;
 }

@@ -4,6 +4,7 @@ export const ROUTES = {
   categories: '/categories',
   suppliers: '/suppliers',
   employees: '/employees',
+  reports: '/reports',
 };
 
 export function productPath(productId: string): string {

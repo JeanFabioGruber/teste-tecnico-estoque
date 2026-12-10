@@ -31,6 +31,7 @@ A proposta 2 não pede login, então não há usuário de teste.
   lista com o saldo e o destaque de quem está abaixo do mínimo; edição, inativação e exclusão.
 - Movimentações: entrada (com o fornecedor), saída e ajuste, com data, quantidade e o responsável,
   escolhido entre os cadastrados; histórico por produto com filtro por período.
+- Relatórios: gráfico de entradas e saídas por mês, com a tabela dos mesmos números.
 - Categorias, fornecedores e responsáveis: cadastro, edição e exclusão. O CNPJ é validado,
   inclusive no formato alfanumérico novo da Receita.
 - As listas da web mostram 5 itens por página.
@@ -98,6 +99,7 @@ Listas aceitam `limit` (até 100, padrão 50) e `offset`, e respondem `{ items, 
 | DELETE | `/products/:id` | exclui |
 | GET | `/products/:id/movements` | histórico, do mais novo ao mais antigo, com `from` e `to` (`AAAA-MM-DD`) |
 | POST | `/products/:id/movements` | registra `{ type, quantity, occurredOn, responsibleId, reason?, supplierId? }` |
+| GET | `/stock-movements/monthly` | entradas e saídas dos 12 meses mais recentes com movimentação, `[{ month, entries, exits }]` |
 
 `type` é `IN`, `OUT` ou `ADJUSTMENT`. O erro vem como `{ statusCode, message, error }`.
 
