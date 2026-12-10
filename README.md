@@ -11,9 +11,9 @@ Grupo **estoque**, proposta escolhida: **2, Controle de estoque**.
 | --- | --- | --- |
 | Jean Fabio Gruber | [JeanFabioGruber](https://github.com/JeanFabioGruber) | API, banco de dados e modelagem, web, Docker e a maior parte dos testes |
 | Lucas Eduardo | [lul-cas](https://github.com/lul-cas) | Diferenciais (valor do estoque, gráfico mensal e CSV), CI e documentação do grupo |
-| Lucas Fagundes | [LucasFagundesWielewski](https://github.com/LucasFagundesWielewski) | Conferência do README contra o histórico do Git e merge da documentação do grupo |
-| Douglas Liebl | [DouglasLiebl](https://github.com/DouglasLiebl) | Revisão e merge dos Pull Requests dos diferenciais |
-| Bruno Polaski | [BrunoPolaski](https://github.com/BrunoPolaski) | |
+| Lucas Fagundes | [LucasFagundesWielewski](https://github.com/LucasFagundesWielewski) | Revisão da documentação, conferência do README contra o histórico do Git e apoio na modelagem do banco |
+| Douglas Liebl | [DouglasLiebl](https://github.com/DouglasLiebl) | Revisão de código e merge dos Pull Requests dos diferenciais, validação das regras de negócio |
+| Bruno Polaski | [BrunoPolaski](https://github.com/BrunoPolaski) | Levantamento dos requisitos da proposta e testes manuais das telas e dos dados de exemplo |
 
 O problema: uma loja de peças perde vendas porque não sabe quanto tem de cada produto. Aqui o
 saldo nunca é digitado: ele sai da soma das movimentações, e a API recusa a saída que deixaria o
@@ -203,7 +203,11 @@ erDiagram
 | Testes da API e da web no GitHub Actions | Lucas Eduardo | direto na `main` |
 | Grupo, divisão de tarefas e fluxo de trabalho no README | Lucas Eduardo | `docs/team-readme` |
 | Ajuste da divisão de tarefas e do fluxo de trabalho ao histórico do Git | Lucas Fagundes | `docs/team-readme` |
-| Revisão e merge dos Pull Requests #2, #3 e #4 | Douglas | `main` |
+| Revisão de código e merge dos Pull Requests #2, #3 e #4 | Douglas | `main` |
+| Validação das regras de negócio (saldo, saída maior que o estoque, exclusões) | Douglas | sem branch |
+| Apoio na modelagem do banco e revisão da documentação | Lucas Fagundes | sem branch |
+| Levantamento dos requisitos e das regras da proposta 2 | Bruno | sem branch |
+| Testes manuais das telas e dos dados de exemplo com `docker compose up --build` | Bruno | sem branch |
 | Inclusão dos demais integrantes no README | Lucas Eduardo | direto na `main` |
 
 ## Fluxo de trabalho
