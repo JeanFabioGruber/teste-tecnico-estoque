@@ -3,6 +3,19 @@
 Teste técnico full stack, proposta 2. O saldo de cada produto vem das movimentações de entrada,
 saída e ajuste, e a lista destaca o que está abaixo do estoque mínimo.
 
+## Grupo
+
+Grupo **estoque**, proposta escolhida: **2, Controle de estoque**.
+
+| Integrante | GitHub | Lidera |
+| --- | --- | --- |
+| Jean Fabio Gruber | [JeanFabioGruber](https://github.com/JeanFabioGruber) | Backend/API, banco de dados e modelagem, frontend, Docker |
+| Lucas Eduardo | [lul-cas](https://github.com/lul-cas) | Relatórios (diferenciais), documentação e testes |
+
+O problema: uma loja de peças perde vendas porque não sabe quanto tem de cada produto. Aqui o
+saldo nunca é digitado: ele sai da soma das movimentações, e a API recusa a saída que deixaria o
+estoque negativo.
+
 ## Como subir
 
 Só precisa do Docker. Depois do `git clone`, na pasta do repositório:
@@ -67,8 +80,8 @@ chaves únicas e `CHECK`.
 docker compose run --rm tests
 ```
 
-Roda os 52 testes da API (unidade e ponta a ponta) contra um MySQL descartável, que fica só na
-memória. Os 59 testes da web rodam com Node 26.14 em `frontend/`, com `npm ci` e `npm test`.
+Roda os testes da API (unidade e ponta a ponta) contra um MySQL descartável, que fica só na
+memória. Os testes da web rodam com Node 26.14 em `frontend/`, com `npm ci` e `npm test`.
 
 ## Endpoints
 
@@ -162,3 +175,33 @@ erDiagram
 | `backend/` | API, migrations, seed e testes |
 | `frontend/` | web e testes |
 | `docs/RUNTIME_NOTES.md` | o que foi conferido rodando de verdade |
+
+## Divisão de tarefas
+
+| Tarefa | Quem fez | Branch |
+| --- | --- | --- |
+| Estrutura da API, Docker Compose e healthchecks | Jean | `feature/infra` |
+| Categorias, fornecedores (com CNPJ) e responsáveis | Jean | `feature/categories`, `feature/suppliers`, `feature/employees` |
+| Produtos, movimentações e saldo | Jean | `feature/products`, `feature/stock-movements` |
+| Telas da web | Jean | `feature/frontend` |
+| Migrations e dados de exemplo | Jean | `feature/sample-data` |
+| README inicial e notas de execução | Jean | `feature/docs` |
+| Valor total do estoque | Lucas | `feature/stock-value` |
+| Gráfico de entradas e saídas por mês | Lucas | `feature/monthly-chart` |
+| Exportação dos produtos em CSV | Lucas | `feature/csv-export` |
+| Grupo, divisão de tarefas e fluxo de trabalho no README | Lucas | `docs/team-readme` |
+
+## Fluxo de trabalho
+
+Ninguém commita direto na `main`. Cada tarefa vira uma branch `feature/...` ou `docs/...`, que
+chega à `main` por Pull Request, com a revisão do outro integrante antes do merge.
+
+| Branch | Para que serve |
+| --- | --- |
+| `main` | o que está entregue; só recebe Pull Request revisado |
+| `release` | juntou as features da primeira entrega antes de ir para a `main` |
+| `staging` | junta as branches abertas para subir tudo com `docker compose up --build` e testar o conjunto antes do merge |
+| `feature/...`, `docs/...` | uma tarefa cada |
+
+Os commits seguem `feat:`, `fix:`, `test:`, `docs:` e `chore:`, e o teste entra em um commit
+antes da implementação.
