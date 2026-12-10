@@ -106,3 +106,11 @@ export function CloseIcon() {
     </Svg>
   );
 }
+
+export function DownloadIcon() {
+  return (
+    <Svg>
+      <path d="M12 4v11M7 11l5 5 5-5M4 20h16" />
+    </Svg>
+  );
+}

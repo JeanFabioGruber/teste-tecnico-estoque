@@ -33,6 +33,8 @@ A proposta 2 não pede login, então não há usuário de teste.
   escolhido entre os cadastrados; histórico por produto com filtro por período.
 - Categorias, fornecedores e responsáveis: cadastro, edição e exclusão. O CNPJ é validado,
   inclusive no formato alfanumérico novo da Receita.
+- Exportação em CSV: a lista de produtos com o saldo, pelo botão "Exportar CSV". O arquivo usa
+  `;` e vírgula decimal, para abrir direto no Excel em português.
 - As listas da web mostram 5 itens por página.
 
 ## Regras de negócio
@@ -96,6 +98,7 @@ Listas aceitam `limit` (até 100, padrão 50) e `offset`, e respondem `{ items, 
 | POST | `/products` | cria `{ sku, name, categoryId, costPriceCents, salePriceCents, minStock }` |
 | PUT | `/products/:id` | altera os mesmos campos e `active` |
 | DELETE | `/products/:id` | exclui |
+| GET | `/exports/products.csv` | todos os produtos com o saldo, em CSV |
 | GET | `/products/:id/movements` | histórico, do mais novo ao mais antigo, com `from` e `to` (`AAAA-MM-DD`) |
 | POST | `/products/:id/movements` | registra `{ type, quantity, occurredOn, responsibleId, reason?, supplierId? }` |
 
