@@ -189,4 +189,33 @@ describe('products (e2e)', () => {
     await api().delete(`/categories/${categoryId}`).expect(422);
     await api().get(`/categories/${categoryId}`).expect(200);
   });
+
+  it('values the stock at cost price times balance', async () => {
+    await api().get('/products/stock-value').expect(200, { totalCostCents: 0 });
+    const employee = await api().post('/employees').send({ name: 'Ana Souza' }).expect(201);
+    const pads = await api().post('/products').send(newProduct()).expect(201);
+    const discs = await api()
+      .post('/products')
+      .send(newProduct({ sku: 'FRE-002', name: 'Disco de freio', costPriceCents: 15000 }))
+      .expect(201);
+    await api()
+      .post('/products')
+      .send(newProduct({ sku: 'FRE-003' }))
+      .expect(201);
+    const movements: [string, string, number][] = [
+      [pads.body.id, 'IN', 10],
+      [pads.body.id, 'OUT', 4],
+      [discs.body.id, 'IN', 3],
+    ];
+    for (const [productId, type, quantity] of movements) {
+      await api()
+        .post(`/products/${productId}/movements`)
+        .send({ type, quantity, occurredOn: '2026-12-06', responsibleId: employee.body.id })
+        .expect(201);
+    }
+
+    await api()
+      .get('/products/stock-value')
+      .expect(200, { totalCostCents: 6 * 6890 + 3 * 15000 });
+  });
 });
