@@ -34,6 +34,8 @@ A proposta 2 não pede login, então não há usuário de teste.
 - Categorias, fornecedores e responsáveis: cadastro, edição e exclusão. O CNPJ é validado,
   inclusive no formato alfanumérico novo da Receita.
 - As listas da web mostram 5 itens por página.
+- Valor total do estoque: a soma de preço de custo × saldo de todos os produtos, no topo da
+  lista de produtos.
 
 ## Regras de negócio
 
@@ -92,6 +94,7 @@ Listas aceitam `limit` (até 100, padrão 50) e `offset`, e respondem `{ items, 
 | PUT | `/employees/:id` | renomeia `{ name }` |
 | DELETE | `/employees/:id` | exclui |
 | GET | `/products` | lista os produtos por nome, com `balance` e `belowMinimum` |
+| GET | `/products/stock-value` | valor total do estoque em centavos, `{ totalCostCents }` |
 | GET | `/products/:id` | um produto, com o saldo |
 | POST | `/products` | cria `{ sku, name, categoryId, costPriceCents, salePriceCents, minStock }` |
 | PUT | `/products/:id` | altera os mesmos campos e `active` |

@@ -1,9 +1,13 @@
 import { PAGE_SIZE } from './api.constants';
-import type { Page, Product, ProductInput, ProductUpdate } from './api.types';
+import type { Page, Product, ProductInput, ProductUpdate, StockValue } from './api.types';
 import { request, requestWithoutContent } from './http';
 
 export function listProducts(offset: number): Promise<Page<Product>> {
   return request(`/products?limit=${PAGE_SIZE}&offset=${offset}`);
+}
+
+export function getStockValue(): Promise<StockValue> {
+  return request('/products/stock-value');
 }
 
 export function getProduct(id: string): Promise<Product> {

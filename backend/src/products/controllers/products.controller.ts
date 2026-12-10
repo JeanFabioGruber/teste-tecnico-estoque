@@ -14,7 +14,7 @@ import {
 import { PageQueryDto } from '../../common/dtos/page-query.dto';
 import { Page } from '../../common/interfaces/page.interface';
 import { CreateProductDto, UpdateProductDto } from '../dtos/products.dto';
-import { ProductResponse } from '../interfaces/products.interface';
+import { ProductResponse, StockValueResponse } from '../interfaces/products.interface';
 import { ProductsService } from '../services/products.service';
 
 @Controller('products')
@@ -29,6 +29,11 @@ export class ProductsController {
   @Get()
   findPage(@Query() query: PageQueryDto): Promise<Page<ProductResponse>> {
     return this.productsService.findPage(query);
+  }
+
+  @Get('stock-value')
+  findStockValue(): Promise<StockValueResponse> {
+    return this.productsService.findStockValue();
   }
 
   @Get(':id')

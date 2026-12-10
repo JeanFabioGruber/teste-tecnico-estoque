@@ -15,3 +15,7 @@ export interface ProductResponse {
   balance: number;
   belowMinimum: boolean;
 }
+
+export interface StockValueResponse {
+  totalCostCents: number;
+}

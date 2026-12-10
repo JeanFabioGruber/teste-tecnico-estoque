@@ -66,6 +66,10 @@ export interface ProductUpdate extends ProductInput {
   active: boolean;
 }
 
+export interface StockValue {
+  totalCostCents: number;
+}
+
 // ─── Stock movements ──────────────────────────────────────
 
 export type StockMovementType = 'IN' | 'OUT' | 'ADJUSTMENT';

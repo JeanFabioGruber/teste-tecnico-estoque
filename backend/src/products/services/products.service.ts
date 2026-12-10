@@ -17,7 +17,7 @@ import { Page } from '../../common/interfaces/page.interface';
 import { StockBalancesRepository } from '../../stock-movements/repositories/stock-balances.repository';
 import { CreateProductDto, UpdateProductDto } from '../dtos/products.dto';
 import { ProductEntity } from '../entities/product.entity';
-import { ProductResponse } from '../interfaces/products.interface';
+import { ProductResponse, StockValueResponse } from '../interfaces/products.interface';
 import { ProductsMapper } from '../mappers/products.mapper';
 
 @Injectable()
@@ -57,6 +57,20 @@ export class ProductsService {
       products.map((product) => product.id),
     );
     return { items: ProductsMapper.mapMany(products, balances), total };
+  }
+
+  async findStockValue(): Promise<StockValueResponse> {
+    const products = await this.productsRepository.find({
+      select: { id: true, costPriceCents: true },
+    });
+    const balances = await this.balancesRepository.findByProductIds(
+      products.map((product) => product.id),
+    );
+    const totalCostCents = products.reduce(
+      (total, product) => total + product.costPriceCents * (balances.get(product.id) ?? 0),
+      0,
+    );
+    return { totalCostCents };
   }
 
   async findOne(id: string): Promise<ProductResponse> {
