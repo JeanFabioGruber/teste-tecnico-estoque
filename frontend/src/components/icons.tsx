@@ -49,6 +49,14 @@ export function TruckIcon() {
   );
 }
 
+export function ChartIcon() {
+  return (
+    <Svg>
+      <path d="M4 20V10M10 20V4M16 20v-7M21 20H3" />
+    </Svg>
+  );
+}
+
 export function PlusIcon() {
   return (
     <Svg>

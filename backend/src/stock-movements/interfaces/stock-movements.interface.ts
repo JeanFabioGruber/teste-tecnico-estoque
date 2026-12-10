@@ -16,6 +16,18 @@ export interface StockMovementResponse {
   supplier: NamedReference | null;
 }
 
+export interface MonthlyTotalsResponse {
+  month: string;
+  entries: number;
+  exits: number;
+}
+
+export interface MonthlyTotalsRow {
+  month: string;
+  entries: string;
+  exits: string;
+}
+
 // MySQL returns SUM as DECIMAL, which mysql2 hands over as text.
 export interface BalanceRow {
   productId: string;

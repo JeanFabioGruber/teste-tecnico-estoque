@@ -6,10 +6,16 @@ import { Page } from '../../common/interfaces/page.interface';
 import { EmployeeEntity } from '../../employees/entities/employee.entity';
 import { ProductEntity } from '../../products/entities/product.entity';
 import { SupplierEntity } from '../../suppliers/entities/supplier.entity';
+import { MONTHLY_TOTALS_MONTHS } from '../constants/stock-movements.constant';
 import { CreateStockMovementDto, ListStockMovementsQueryDto } from '../dtos/stock-movements.dto';
 import { StockMovementEntity } from '../entities/stock-movement.entity';
+import { StockMovementType } from '../enums/stock-movements.enum';
 import { buildPeriod, getBalanceChange } from '../helpers/stock-movements.helper';
-import { StockMovementResponse } from '../interfaces/stock-movements.interface';
+import {
+  MonthlyTotalsResponse,
+  MonthlyTotalsRow,
+  StockMovementResponse,
+} from '../interfaces/stock-movements.interface';
 import { StockMovementsMapper } from '../mappers/stock-movements.mapper';
 import { StockBalancesRepository } from '../repositories/stock-balances.repository';
 
@@ -98,4 +104,28 @@ export class StockMovementsService {
     });
     return { items: StockMovementsMapper.mapMany(movements), total };
   }
+
+  async findMonthlyTotals(): Promise<MonthlyTotalsResponse[]> {
+    const rows = await this.movementsRepository
+      .createQueryBuilder('movement')
+      .select("DATE_FORMAT(movement.occurred_on, '%Y-%m')", 'month')
+      .addSelect(quantitySumOf(StockMovementType.IN), 'entries')
+      .addSelect(quantitySumOf(StockMovementType.OUT), 'exits')
+      .where('movement.type IN (:...types)', {
+        types: [StockMovementType.IN, StockMovementType.OUT],
+      })
+      .groupBy('month')
+      .orderBy('month', 'DESC')
+      .limit(MONTHLY_TOTALS_MONTHS)
+      .getRawMany<MonthlyTotalsRow>();
+    return rows.reverse().map((row) => ({
+      month: row.month,
+      entries: Number(row.entries),
+      exits: Number(row.exits),
+    }));
+  }
+}
+
+function quantitySumOf(type: StockMovementType): string {
+  return `SUM(CASE WHEN movement.type = '${type}' THEN movement.quantity ELSE 0 END)`;
 }

@@ -297,4 +297,42 @@ describe('stock movements (e2e)', () => {
     await api().delete(`/employees/${responsibleId}`).expect(422);
     await api().get(`/employees/${responsibleId}`).expect(200);
   });
+
+  it('totals entries and exits by month, oldest first, leaving adjustments out', async () => {
+    await api().get('/stock-movements/monthly').expect(200, []);
+    const productId = await createProduct();
+    const otherId = await createProduct();
+    await move(productId, { type: 'IN', quantity: 30, occurredOn: '2026-10-31' }).expect(201);
+    await move(productId, { type: 'OUT', quantity: 5, occurredOn: '2026-11-01' }).expect(201);
+    await move(otherId, { type: 'IN', quantity: 12, occurredOn: '2026-11-30' }).expect(201);
+    await move(otherId, { type: 'OUT', quantity: 2, occurredOn: '2026-11-30' }).expect(201);
+    await move(productId, {
+      type: 'ADJUSTMENT',
+      quantity: -3,
+      occurredOn: '2026-12-01',
+      reason: 'Contagem do inventário',
+    }).expect(201);
+
+    await api()
+      .get('/stock-movements/monthly')
+      .expect(200, [
+        { month: '2026-10', entries: 30, exits: 0 },
+        { month: '2026-11', entries: 12, exits: 7 },
+      ]);
+  });
+
+  it('keeps only the twelve most recent months', async () => {
+    const productId = await createProduct();
+    for (let month = 1; month <= 12; month++) {
+      const occurredOn = `2025-${String(month).padStart(2, '0')}-15`;
+      await move(productId, { type: 'IN', quantity: month, occurredOn }).expect(201);
+    }
+    await move(productId, { type: 'IN', quantity: 1, occurredOn: '2026-01-15' }).expect(201);
+
+    const response = await api().get('/stock-movements/monthly').expect(200);
+
+    expect(response.body).toHaveLength(12);
+    expect(response.body[0]).toEqual({ month: '2025-02', entries: 2, exits: 0 });
+    expect(response.body[11]).toEqual({ month: '2026-01', entries: 1, exits: 0 });
+  });
 });

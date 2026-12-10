@@ -1,5 +1,5 @@
 import { PAGE_SIZE } from './api.constants';
-import type { Page, Period, StockMovement, StockMovementInput } from './api.types';
+import type { MonthlyTotals, Page, Period, StockMovement, StockMovementInput } from './api.types';
 import { request } from './http';
 
 export function listStockMovements(
@@ -21,4 +21,8 @@ export function createStockMovement(
     method: 'POST',
     body: input,
   });
+}
+
+export function listMonthlyTotals(): Promise<MonthlyTotals[]> {
+  return request('/stock-movements/monthly');
 }

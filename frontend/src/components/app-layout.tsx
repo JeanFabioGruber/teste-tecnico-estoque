@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { ROUTES } from '../routes';
-import { BoxIcon, TagIcon, TruckIcon, UserIcon } from './icons';
+import { BoxIcon, ChartIcon, TagIcon, TruckIcon, UserIcon } from './icons';
 
 const TEXTS = {
   brand: 'Estoque',
@@ -9,6 +9,7 @@ const TEXTS = {
   categories: 'Categorias',
   suppliers: 'Fornecedores',
   employees: 'Responsáveis',
+  reports: 'Relatórios',
 };
 
 export function AppLayout() {
@@ -37,6 +38,10 @@ export function AppLayout() {
           <NavLink to={ROUTES.employees} className={navClass}>
             <UserIcon />
             {TEXTS.employees}
+          </NavLink>
+          <NavLink to={ROUTES.reports} className={navClass}>
+            <ChartIcon />
+            {TEXTS.reports}
           </NavLink>
         </nav>
       </aside>
