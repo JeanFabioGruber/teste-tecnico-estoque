@@ -9,8 +9,8 @@ Grupo **estoque**, proposta escolhida: **2, Controle de estoque**.
 
 | Integrante | GitHub | Lidera |
 | --- | --- | --- |
-| Jean Fabio Gruber | [JeanFabioGruber](https://github.com/JeanFabioGruber) | Backend/API, banco de dados e modelagem, frontend, Docker |
-| Lucas Eduardo | [lul-cas](https://github.com/lul-cas) | Relatórios (diferenciais), documentação e testes |
+| Jean Fabio Gruber | [JeanFabioGruber](https://github.com/JeanFabioGruber) | API, banco de dados e modelagem, web, Docker e a maior parte dos testes |
+| Lucas Eduardo | [lul-cas](https://github.com/lul-cas) | Diferenciais (valor do estoque, gráfico mensal e CSV), CI e documentação do grupo |
 
 O problema: uma loja de peças perde vendas porque não sabe quanto tem de cada produto. Aqui o
 saldo nunca é digitado: ele sai da soma das movimentações, e a API recusa a saída que deixaria o
@@ -181,27 +181,28 @@ erDiagram
 | Tarefa | Quem fez | Branch |
 | --- | --- | --- |
 | Estrutura da API, Docker Compose e healthchecks | Jean | `feature/infra` |
-| Categorias, fornecedores (com CNPJ) e responsáveis | Jean | `feature/categories`, `feature/suppliers`, `feature/employees` |
-| Produtos, movimentações e saldo | Jean | `feature/products`, `feature/stock-movements` |
+| Categorias, fornecedores (com CNPJ) e responsáveis, com as migrations | Jean | `feature/categories`, `feature/suppliers`, `feature/employees` |
+| Produtos, movimentações e saldo, com as migrations | Jean | `feature/products`, `feature/stock-movements` |
 | Telas da web | Jean | `feature/frontend` |
-| Migrations e dados de exemplo | Jean | `feature/sample-data` |
+| Dados de exemplo (seed) e teste de reverter as migrations | Jean | `feature/sample-data` |
 | README inicial e notas de execução | Jean | `feature/docs` |
 | Valor total do estoque | Lucas | `feature/stock-value` |
 | Gráfico de entradas e saídas por mês | Lucas | `feature/monthly-chart` |
 | Exportação dos produtos em CSV | Lucas | `feature/csv-export` |
+| Testes da API e da web no GitHub Actions | Lucas | direto na `main` |
 | Grupo, divisão de tarefas e fluxo de trabalho no README | Lucas | `docs/team-readme` |
 
 ## Fluxo de trabalho
 
-Ninguém commita direto na `main`. Cada tarefa vira uma branch `feature/...` ou `docs/...`, que
-chega à `main` por Pull Request, com a revisão do outro integrante antes do merge.
+Cada tarefa vira uma branch `feature/...` ou `docs/...`, que chega à `main` por Pull Request,
+revisado antes do merge. A exceção foi o workflow do CI, commitado direto na `main`.
 
 | Branch | Para que serve |
 | --- | --- |
-| `main` | o que está entregue; só recebe Pull Request revisado |
-| `release` | juntou as features da primeira entrega antes de ir para a `main` |
-| `staging` | junta as branches abertas para subir tudo com `docker compose up --build` e testar o conjunto antes do merge |
+| `main` | o que está entregue; recebe as tarefas por Pull Request |
+| `release` | juntou as features da primeira entrega e entrou na `main` pelo Pull Request #1 |
+| `staging` | fica no fork do Lucas; junta as branches abertas para subir tudo com `docker compose up --build` e testar o conjunto antes do merge |
 | `feature/...`, `docs/...` | uma tarefa cada |
 
-Os commits seguem `feat:`, `fix:`, `test:`, `docs:` e `chore:`, e o teste entra em um commit
-antes da implementação.
+Os commits seguem `feat:`, `fix:`, `test:`, `docs:` e `chore:`. Nas features, o teste entra em um
+commit antes da implementação.
