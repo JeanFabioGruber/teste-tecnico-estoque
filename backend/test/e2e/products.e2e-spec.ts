@@ -183,6 +183,29 @@ describe('products (e2e)', () => {
       );
   });
 
+  it('exports every product with its balance as a CSV file', async () => {
+    const employee = await api().post('/employees').send({ name: 'Ana Souza' }).expect(201);
+    const pads = await api().post('/products').send(newProduct()).expect(201);
+    await api()
+      .post('/products')
+      .send(newProduct({ sku: 'FRE-002', name: 'Disco de freio', minStock: 0 }))
+      .expect(201);
+    await api()
+      .post(`/products/${pads.body.id}/movements`)
+      .send({ type: 'IN', quantity: 12, occurredOn: '2026-12-06', responsibleId: employee.body.id })
+      .expect(201);
+
+    const response = await api().get('/exports/products.csv').expect(200);
+
+    expect(response.headers['content-type']).toBe('text/csv; charset=utf-8');
+    expect(response.headers['content-disposition']).toBe('attachment; filename="produtos.csv"');
+    expect(response.text.split('\r\n').slice(1)).toEqual([
+      'FRE-002;Disco de freio;Freios;68,90;119,90;0;0;Não;Sim',
+      'FRE-001;Pastilha de freio dianteira;Freios;68,90;119,90;10;12;Não;Sim',
+      '',
+    ]);
+  });
+
   it('refuses to delete a category that still has products', async () => {
     await api().post('/products').send(newProduct()).expect(201);
 

@@ -19,6 +19,7 @@ import { CreateProductDto, UpdateProductDto } from '../dtos/products.dto';
 import { ProductEntity } from '../entities/product.entity';
 import { ProductResponse, StockValueResponse } from '../interfaces/products.interface';
 import { ProductsMapper } from '../mappers/products.mapper';
+import { buildProductsCsv } from '../helpers/products-csv.helper';
 
 @Injectable()
 export class ProductsService {
@@ -82,6 +83,17 @@ export class ProductsService {
       throw new NotFoundException(`Product ${id} not found`);
     }
     return ProductsMapper.mapOne(product, await this.balancesRepository.findByProductId(id));
+  }
+
+  async exportCsv(): Promise<string> {
+    const products = await this.productsRepository.find({
+      relations: { category: true },
+      order: { name: 'ASC', id: 'ASC' },
+    });
+    const balances = await this.balancesRepository.findByProductIds(
+      products.map((product) => product.id),
+    );
+    return buildProductsCsv(ProductsMapper.mapMany(products, balances));
   }
 
   async update(id: string, dto: UpdateProductDto): Promise<ProductResponse> {

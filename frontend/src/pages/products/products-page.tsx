@@ -10,6 +10,7 @@ import { usePagedResource } from '../../hooks/use-paged-resource';
 import { formatMoney } from '../../money/money';
 import { NewProductDialog } from './new-product-dialog';
 import { ProductRows, ProductTableHead } from './product-table';
+import { ProductsExportLink } from './products-export-link';
 import { PRODUCT_TABLE_COLUMNS } from './products.constants';
 
 const TEXTS = {
@@ -37,10 +38,13 @@ export function ProductsPage() {
           )
         }
         actions={
-          <button type="button" className="btn" onClick={() => setCreating(true)}>
-            <PlusIcon />
-            {TEXTS.newProduct}
-          </button>
+          <>
+            <ProductsExportLink />
+            <button type="button" className="btn" onClick={() => setCreating(true)}>
+              <PlusIcon />
+              {TEXTS.newProduct}
+            </button>
+          </>
         }
       />
       {resource.status === 'error' ? (
